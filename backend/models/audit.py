@@ -34,3 +34,4 @@ class GuardianNote(Base):
     note_text = Column(Text, nullable=False)
     note_type = Column(String(20), nullable=False)  # observation/check_in/concern
     created_at = Column(DateTime, server_default=func.now(), nullable=False)
+

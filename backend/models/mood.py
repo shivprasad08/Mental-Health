@@ -39,3 +39,4 @@ class Streak(Base):
     longest_streak = Column(Integer, default=0, nullable=False)
     last_entry_date = Column(String(20), nullable=True)
     milestones = Column(JSON, default=list, nullable=True)
+

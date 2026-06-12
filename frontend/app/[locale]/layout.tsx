@@ -3,6 +3,7 @@ import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { Navbar } from "@/components/layout/Navbar";
+import { AuthGuardProvider } from "@/components/auth/AuthGuardProvider";
 import { locales, type Locale } from "@/i18n/routing";
 
 export function generateStaticParams() {
@@ -16,7 +17,9 @@ export default async function LocaleLayout({ children, params }: { children: Rea
     <NextIntlClientProvider messages={messages}>
       <div dir="ltr" lang={params.locale} className="min-h-screen pb-20 md:pb-0">
         <Navbar />
-        {children}
+        <AuthGuardProvider>
+          {children}
+        </AuthGuardProvider>
         <BottomNav />
       </div>
     </NextIntlClientProvider>

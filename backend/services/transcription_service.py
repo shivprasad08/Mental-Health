@@ -274,3 +274,4 @@ def get_mock_summary() -> str:
         "(morning walks). No significant risk indicators identified. Recommendation: continue "
         "current treatment plan with follow-up in 2 weeks."
     )
+

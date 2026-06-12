@@ -374,3 +374,4 @@ async def signal_stream(
                     del active_streams[call_id]
 
     return StreamingResponse(event_generator(), media_type="text/event-stream")
+

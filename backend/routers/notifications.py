@@ -97,3 +97,4 @@ async def mark_all_as_read(
     )
     await db.commit()
     return {"status": "success", "message": "All notifications marked as read"}
+

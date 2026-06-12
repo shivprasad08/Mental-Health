@@ -16,13 +16,13 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from backend.services.crisis_service import crisis_response, detect_crisis
-from backend.services.emotion_service import EmotionService
-from backend.services.journaling_service import JournalingService
-from backend.services.llm_service import AIRequest, LLMService
-from backend.services.memory_service import MemoryService
-from backend.services.translation_service import TranslationService
-from backend.whatsapp_bot.database import database
+from services.crisis_service import crisis_response, detect_crisis
+from services.emotion_service import EmotionService
+from services.journaling_service import JournalingService
+from services.llm_service import AIRequest, LLMService
+from services.memory_service import MemoryService
+from services.translation_service import TranslationService
+from whatsapp_bot.database import database
 
 
 class JsonFormatter(logging.Formatter):

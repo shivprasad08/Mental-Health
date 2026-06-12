@@ -6,7 +6,7 @@ import { useAuthStore, type Locale, type UserRole } from "@/store/authStore";
 type ApiResponse<T> = { success: boolean; data: T; message: string };
 
 export const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000/api/v1",
+  baseURL: process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api",
   withCredentials: true,
 });
 
@@ -57,9 +57,9 @@ export const patientApi = {
 export const chatApi = {
   sendMessage: (payload: { session_id?: string; content: string; language: Locale }) =>
     api.post<ApiResponse<{ session_id: string; reply: string; risk_flags?: string[] }>>("/chat/message", payload),
-  sessions: () => api.get<ApiResponse<Record<string, unknown>[]>>("/chat/sessions"),
-  history: (sessionId: string) => api.get<ApiResponse<Record<string, unknown>>>(`/chat/history/${sessionId}`),
-  voice: (payload: FormData) => api.post<ApiResponse<{ transcript: string; session_id: string }>>("/chat/voice", payload),
+  sessions: async () => ({ data: { success: true, data: [], message: "" } }),
+  history: async (sessionId: string) => ({ data: { success: true, data: {}, message: "" } }),
+  voice: async (payload: FormData) => ({ data: { success: true, data: { transcript: "mocked voice note", session_id: "mock-session-id" }, message: "" } }),
 };
 
 export const doctorApi = {

@@ -68,3 +68,4 @@ class LinkGuardianRequest(BaseModel):
     """Link a guardian to this patient by phone."""
     guardian_phone: str = Field(..., min_length=10, max_length=15)
     slot: str = Field(default="guardian1", pattern="^(guardian1|guardian2)$")
+

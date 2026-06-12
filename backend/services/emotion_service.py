@@ -7,7 +7,7 @@ import re
 from dataclasses import dataclass
 from typing import Optional
 
-from backend.config import settings
+from config import settings
 
 logger = logging.getLogger(__name__)
 

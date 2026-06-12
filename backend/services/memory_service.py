@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from collections import Counter
 
-from backend.config import settings
-from backend.whatsapp_bot.database import database
+from config import settings
+from whatsapp_bot.database import database
 
 
 class MemoryService:

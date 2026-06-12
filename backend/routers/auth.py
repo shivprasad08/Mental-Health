@@ -330,3 +330,4 @@ async def get_me(
             detail="User not found",
         )
     return UserResponse.model_validate(user)
+

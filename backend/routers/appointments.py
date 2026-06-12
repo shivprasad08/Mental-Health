@@ -387,3 +387,4 @@ async def reject_appointment(
     resp.patient_name = patient.full_name if patient else None
     resp.doctor_name = doctor.full_name
     return resp
+

@@ -9,3 +9,4 @@ from schemas.questionnaire import *
 from schemas.consultation import *
 from schemas.clinical_form import *
 
+

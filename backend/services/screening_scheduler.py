@@ -50,3 +50,4 @@ async def screen_all_active_patients(db: AsyncSession) -> List[Dict[str, Any]]:
 
     await db.commit()
     return screened_results
+

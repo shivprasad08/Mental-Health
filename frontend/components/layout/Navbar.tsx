@@ -16,7 +16,7 @@ import { useLocale } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { Link, usePathname, useRouter } from "@/i18n/routing";
 import { siteCopy, supportedLanguages, type SiteLocale } from "@/lib/siteCopy";
-import { useAuthStore } from "@/store/authStore";
+import { useAuth, signOut } from "@/lib/mockAuth";
 
 /* ─── Color tokens (use CSS variables) ─── */
 const C = {
@@ -36,8 +36,8 @@ function LandingNavbar() {
   const [scrolled, setScrolled] = useState(false);
   const [avatarOpen, setAvatarOpen] = useState(false);
   const dropRef = useRef<HTMLDivElement>(null);
-  const clearAuth = useAuthStore((s) => s.clearAuth);
-  const user = useAuthStore((s) => s.user);
+  const { isAuthenticated, name } = useAuth();
+  const user = isAuthenticated ? { name } : null;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 64);
@@ -142,7 +142,9 @@ function LandingNavbar() {
             aria-label="Switch language"
             value={locale}
             onChange={(e) => {
-              router.replace(pathname, { locale: e.target.value });
+              const val = e.target.value;
+              localStorage.setItem("saathi_lang", val);
+              router.replace(pathname, { locale: val });
             }}
             className="bg-transparent border-none outline-none cursor-pointer text-xs font-semibold"
             style={{ color: scrolled ? C.prussian : "#ffffff" }}
@@ -217,7 +219,7 @@ function LandingNavbar() {
                     style={{ borderColor: "rgba(142,202,230,0.25)" }}
                   />
                   <button
-                    onClick={() => { clearAuth(); setAvatarOpen(false); }}
+                    onClick={() => { signOut(); setAvatarOpen(false); }}
                     className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium hover:bg-red-50/60 transition-all"
                     style={{ color: "#c0392b" }}
                   >
@@ -263,7 +265,6 @@ function AppNavbar() {
   const copy = siteCopy[locale as SiteLocale] ?? siteCopy.en;
   const pathname = usePathname();
   const router = useRouter();
-  const clearAuth = useAuthStore((s) => s.clearAuth);
 
   return (
     <header
@@ -317,7 +318,9 @@ function AppNavbar() {
             aria-label="Switch language"
             value={locale}
             onChange={(e) => {
-              router.replace(pathname, { locale: e.target.value });
+              const val = e.target.value;
+              localStorage.setItem("saathi_lang", val);
+              router.replace(pathname, { locale: val });
             }}
             className="text-xs rounded-lg border px-2 py-1.5 outline-none"
             style={{
@@ -333,7 +336,7 @@ function AppNavbar() {
             ))}
           </select>
           <button
-            onClick={clearAuth}
+            onClick={signOut}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all hover:bg-red-50"
             style={{ color: "#c0392b", border: "1px solid rgba(192,57,43,0.2)" }}
             aria-label="Sign out"
@@ -350,5 +353,15 @@ function AppNavbar() {
 /* ─── Export: auto-selects which navbar to render ─── */
 export function Navbar() {
   const pathname = usePathname();
+  const locale = useLocale();
+  const router = useRouter();
+
+  useEffect(() => {
+    const savedLang = localStorage.getItem("saathi_lang");
+    if (savedLang && savedLang !== locale && supportedLanguages.some(l => l.value === savedLang)) {
+      router.replace(pathname, { locale: savedLang });
+    }
+  }, [locale, pathname, router]);
+
   return pathname === "/" ? <LandingNavbar /> : <AppNavbar />;
 }

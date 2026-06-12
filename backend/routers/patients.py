@@ -198,3 +198,4 @@ async def link_guardian(
         "guardian_id": guardian_user.id,
         "slot": request.slot,
     }
+

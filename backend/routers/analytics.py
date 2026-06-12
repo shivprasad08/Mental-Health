@@ -351,3 +351,4 @@ async def patient_session_history(
             "summary": latest_screening.plain_language_summary,
         } if latest_screening else None,
     }
+

@@ -155,3 +155,4 @@ async def get_domains():
     These define the structure for the questionnaire screens.
     """
     return DOMAIN_DEFINITIONS
+

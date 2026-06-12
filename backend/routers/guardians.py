@@ -431,3 +431,4 @@ async def get_linked_patient_consultations(
     consultations = c_result.scalars().all()
     return [ConsultationResponse.model_validate(c) for c in consultations]
 
+

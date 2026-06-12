@@ -35,3 +35,4 @@ class VideoCallResponse(BaseModel):
     callee_name: Optional[str] = None
 
     model_config = {"from_attributes": True}
+

@@ -6,7 +6,7 @@ import logging
 import re
 from dataclasses import dataclass
 
-from backend.config import settings
+from config import settings
 
 logger = logging.getLogger(__name__)
 

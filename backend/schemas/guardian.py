@@ -40,3 +40,4 @@ class GuardianProfileUpdate(BaseModel):
     latitude: Optional[float] = None
     longitude: Optional[float] = None
 
+

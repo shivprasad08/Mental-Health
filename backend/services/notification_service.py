@@ -28,3 +28,4 @@ async def create_notification(
     await db.commit()
     await db.refresh(notification)
     return notification
+

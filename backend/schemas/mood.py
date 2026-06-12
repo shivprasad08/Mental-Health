@@ -51,3 +51,4 @@ class MoodTrendResponse(BaseModel):
     entries: List[MoodEntryResponse]
     average_score: Optional[float] = None
     trend_direction: Optional[str] = None  # improving/stable/declining
+

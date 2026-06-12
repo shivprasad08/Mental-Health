@@ -19,3 +19,4 @@ class Notification(Base):
     type = Column(String(50), nullable=True)  # mood_checkin, session_scheduled, high_risk
     is_read = Column(Boolean, default=False, nullable=False)
     created_at = Column(DateTime, server_default=func.now(), nullable=False)
+

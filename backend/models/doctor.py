@@ -30,3 +30,4 @@ class DoctorProfile(Base):
     latitude = Column(Float, nullable=True)
     longitude = Column(Float, nullable=True)
     created_at = Column(DateTime, server_default=func.now(), nullable=False)
+

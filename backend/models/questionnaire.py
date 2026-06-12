@@ -22,3 +22,4 @@ class QuestionnaireResponse(Base):
     questions = Column(JSON, default=list, nullable=False)  # [{question, answer, score}]
     completed = Column(Boolean, default=False, nullable=False)
     created_at = Column(DateTime, server_default=func.now(), nullable=False)
+

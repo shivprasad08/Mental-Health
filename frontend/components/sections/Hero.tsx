@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { Brain, Lock, MessageCircle, Mic, ShieldCheck, Sparkles, Wifi } from "lucide-react";
 import { useLocale } from "next-intl";
+import { Link } from "@/i18n/routing";
 import { siteCopy, type SiteLocale } from "@/lib/siteCopy";
 
 const ease = [0.25, 0.46, 0.45, 0.94] as const;
@@ -167,7 +168,7 @@ export default function HeroSection() {
           </motion.div>
 
           <motion.div variants={fadeUp(0.28)} className="flex items-center gap-4 mt-2">
-            <a
+            <Link
               href="/login"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm transition-all duration-200 hover:-translate-y-0.5"
               style={{
@@ -180,7 +181,7 @@ export default function HeroSection() {
             >
               {copy.hero.start}
               <span aria-hidden>→</span>
-            </a>
+            </Link>
             <a
               href="#about"
               className="text-sm font-medium transition-opacity hover:opacity-75"

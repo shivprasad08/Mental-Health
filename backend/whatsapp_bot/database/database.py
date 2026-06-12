@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterator, Optional
 
-from backend.config import settings
+from config import settings
 
 
 DB_PATH = Path(settings.WHATSAPP_DB_PATH)

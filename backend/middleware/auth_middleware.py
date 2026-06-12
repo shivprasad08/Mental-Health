@@ -79,3 +79,4 @@ async def require_verified(
             detail="Account not yet verified",
         )
     return current_user
+

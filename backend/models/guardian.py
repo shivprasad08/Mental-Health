@@ -32,3 +32,4 @@ class GuardianProfile(Base):
     longitude = Column(Float, nullable=True)
     created_at = Column(DateTime, server_default=func.now(), nullable=False)
 
+

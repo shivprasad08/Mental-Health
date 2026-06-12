@@ -199,3 +199,4 @@ async def get_trends(
         average_score=round(avg_score, 2) if avg_score else None,
         trend_direction=trend,
     )
+

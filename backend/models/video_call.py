@@ -24,3 +24,4 @@ class VideoCall(Base):
     signals = Column(JSON, default=list, nullable=False)  # List of WebRTC signaling payloads (SDP/ICE)
     created_at = Column(DateTime, server_default=func.now(), nullable=False)
     updated_at = Column(DateTime, server_default=func.now(), onupdate=func.now(), nullable=False)
+

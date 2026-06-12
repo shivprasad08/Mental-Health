@@ -7,6 +7,7 @@ export type ChatMessage = {
   role: "user" | "assistant";
   content: string;
   timestamp: string;
+  isNew?: boolean;
 };
 
 type ChatState = {
@@ -22,7 +23,14 @@ type ChatState = {
 };
 
 export const useChatStore = create<ChatState>((set) => ({
-  messages: [],
+  messages: [
+    {
+      id: "initial-msg",
+      role: "assistant",
+      content: `Hello. I'm Saathi, your wellness companion.\nThis is a safe, private space — nothing you share here \nleaves this conversation.\nWhat's been on your mind lately?`,
+      timestamp: new Date().toISOString(),
+    }
+  ],
   sessionId: null,
   isTyping: false,
   riskFlag: false,

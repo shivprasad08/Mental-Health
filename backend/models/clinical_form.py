@@ -20,3 +20,4 @@ class ClinicalForm(Base):
     schema_definition = Column(JSON, default=dict, nullable=False)
     is_active = Column(Boolean, default=True, nullable=False)
     created_at = Column(DateTime, server_default=func.now(), nullable=False)
+

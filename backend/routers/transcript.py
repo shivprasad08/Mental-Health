@@ -208,3 +208,4 @@ async def delete_transcript(
     await db.delete(transcript)
     await db.commit()
     return {"message": "Transcript deleted successfully"}
+

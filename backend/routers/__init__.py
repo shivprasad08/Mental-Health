@@ -1,6 +1,6 @@
 """MANAS Routers Package"""
 
-from routers import (
+from . import (
     auth,
     patients,
     mood,
@@ -31,3 +31,4 @@ __all__ = [
     "follow_requests",
     "analytics",
 ]
+

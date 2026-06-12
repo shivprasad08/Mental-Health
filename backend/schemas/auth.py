@@ -106,3 +106,4 @@ class OTPResponse(BaseModel):
     """OTP request response."""
     message: str
     otp_sent: bool
+

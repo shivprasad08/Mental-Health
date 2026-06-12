@@ -249,3 +249,4 @@ async def acknowledge_follow_request(
     await db.commit()
     await db.refresh(follow_req)
     return _to_response(follow_req)
+
